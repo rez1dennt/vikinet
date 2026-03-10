@@ -1,0 +1,1222 @@
+/* ============================================================
+   API DOCS — LAYOUT
+   Структура: sidebar (300px) | content (1fr) | panel (1fr)
+============================================================ */
+
+/* Страница начинается под хедером */
+.apidocs-page {
+  padding-top: calc(var(--header-offset-desktop, 156px) + 16px);
+  min-height: 100vh;
+  /* КРИТИЧНО для sticky: НЕТ overflow:hidden/auto здесь */
+}
+
+/* КРИТИЧНО: body и html не должны иметь overflow:hidden
+   Если style.css это устанавливает — явно переопределяем */
+html,
+body {
+  overflow-x: clip; /* только clip, не hidden — clip не блокирует sticky */
+}
+
+.apidocs-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  column-gap: 24px;
+  align-items: start;
+  max-width: 1920px;
+  width: min(calc(100% - 60px), 1920px);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.apidocs-content {
+  min-width: 0;
+}
+
+/* ============================================================
+   КОЛОНКА 1: SIDEBAR
+   ВАЖНО: sticky работает только если НИ ОДИН родитель не имеет
+   overflow:hidden/auto/scroll. Проверить .apidocs-layout и выше.
+============================================================ */
+.apidocs-sidebar {
+  position: sticky;
+  top: calc(var(--header-offset-desktop, 156px) + 8px);
+  height: auto;
+  overflow: visible;
+  padding: 0 0 40px;
+  border-right: 1px solid var(--color-border, #dfe2f3);
+  background: var(--color-white, #fff);
+}
+
+.apidocs-sidebar__inner {
+  padding: 20px 0;
+}
+
+/* Аккордеон-секции */
+.apisec {
+  margin-bottom: 2px;
+}
+
+.apisec__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 20px;
+  border: 0;
+  background: transparent;
+  color: var(--color-blue-8, #050c26);
+  font-family: var(--font-family, sans-serif);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 0;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+  line-height: 1.3;
+}
+.apisec__trigger:hover {
+  color: var(--color-royal-blue, #454cee);
+  background: var(--color-grey-98, #f5f6fe);
+}
+.apisec__trigger[aria-current="true"] {
+  color: var(--color-royal-blue, #454cee);
+  font-weight: 600;
+}
+
+.apisec__chevron {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.5;
+  transition: transform 0.2s ease;
+}
+.apisec__trigger[aria-expanded="true"] .apisec__chevron {
+  transform: rotate(180deg);
+}
+
+.apisec__items {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.28s ease,
+    opacity 0.2s ease,
+    padding 0.2s ease;
+}
+.apisec__items.is-open {
+  padding: 2px 0 6px;
+  max-height: var(--section-max-height, 0px);
+  opacity: 1;
+}
+
+/* Ссылки в сайдбаре */
+.apinav-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px 6px 28px;
+  border-right: 2px solid transparent;
+  color: var(--color-blue-46, #646b85);
+  font-size: 12.5px;
+  line-height: 1.3;
+  text-decoration: none;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+  flex-wrap: nowrap;
+}
+.apinav-link:hover {
+  color: var(--color-blue-8, #050c26);
+  background: var(--color-grey-98, #f5f6fe);
+}
+.apinav-link[aria-current="true"] {
+  border-right-color: var(--color-royal-blue, #454cee);
+  background: #eceef6;
+  color: var(--color-royal-blue, #454cee);
+  font-weight: 600;
+}
+
+/* Метод-бейдж в сайдбаре */
+.apinav-method {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  font-family: "Cascadia Code", Consolas, monospace;
+}
+.apinav-method--get {
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+}
+.apinav-method--post {
+  background: rgba(245, 158, 11, 0.12);
+  color: #f59e0b;
+}
+.apinav-method--patch {
+  background: rgba(6, 182, 212, 0.12);
+  color: #06b6d4;
+}
+.apinav-method--del,
+.apinav-method--delete {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+}
+
+/* ============================================================
+   КОЛОНКА 2: ОСНОВНОЙ КОНТЕНТ
+============================================================ */
+.apidocs-content {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  padding: 24px 24px 80px 24px;
+}
+
+.apidoc-method-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 24px;
+  align-items: start;
+}
+.apidoc-method-main,
+.apidoc-method-code {
+  min-width: 0;
+}
+.apidoc-method-code .apipanel {
+  margin-bottom: 0;
+}
+
+/* Заголовок раздела */
+.apidoc-section {
+  margin-bottom: 48px;
+  scroll-margin-top: calc(var(--header-offset-desktop, 156px) + 20px);
+}
+.apidoc-section__title {
+  font-size: clamp(24px, 2.5vw, 30px);
+  font-weight: 700;
+  color: var(--color-blue-8, #050c26);
+  line-height: 1.1;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-border, #dfe2f3);
+}
+.apidoc-section__lead {
+  color: var(--color-blue-46, #646b85);
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+.apidoc-link {
+  color: var(--color-royal-blue, #454cee);
+  text-decoration: none;
+}
+.apidoc-link:hover {
+  text-decoration: underline;
+}
+
+.apidoc-divider {
+  border: 0;
+  border-top: 1px solid var(--color-border, #dfe2f3);
+  margin: 12px 0 36px;
+}
+
+/* ============================================================
+   INTRO CONTENT (статический раздел "Введение")
+============================================================ */
+.apidoc-intro {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto 54px 0;
+}
+
+.apidoc-intro__heading {
+  font-size: clamp(24px, 2.5vw, 30px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-blue-8, #050c26);
+  margin: 64px 0 18px;
+}
+
+.apidoc-intro__heading:first-child {
+  margin-top: 0;
+}
+
+.apidoc-intro__text {
+  color: var(--color-blue-46, #646b85);
+  font-size: var(--type-body, 14px);
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+
+.apidoc-intro__text code,
+.apidoc-intro__list code,
+.apidoc-intro__table code {
+  display: inline-flex;
+  align-items: center;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12.5px;
+  background: var(--color-grey-98, #f5f6fe);
+  border: 1px solid var(--color-grey-94, #e4e6fd);
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: var(--color-royal-blue, #454cee);
+}
+
+.apidoc-intro__table-wrap {
+  width: 100%;
+  overflow: visible;
+  margin: 16px 0 18px;
+}
+
+.apidoc-intro__table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.apidoc-intro__table th,
+.apidoc-intro__table td {
+  border: 1px solid var(--color-border, #dfe2f3);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  color: var(--color-blue-8, #050c26);
+  font-size: var(--type-body, 14px);
+  line-height: 1.45;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: none;
+}
+
+.apidoc-intro__table th {
+  font-weight: 700;
+  background: #fbfbfe;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.apidoc-intro__table td:first-child {
+  white-space: normal;
+}
+
+.apidoc-intro__table--2col th:first-child,
+.apidoc-intro__table--2col td:first-child {
+  width: 28%;
+  min-width: 124px;
+  overflow-wrap: normal;
+}
+
+.apidoc-intro__table--3col th:first-child,
+.apidoc-intro__table--3col td:first-child {
+  width: 19%;
+  min-width: 118px;
+  overflow-wrap: normal;
+}
+
+.apidoc-intro__table--3col th:nth-child(2),
+.apidoc-intro__table--3col td:nth-child(2) {
+  width: 20%;
+  min-width: 132px;
+}
+
+.apidoc-intro__list {
+  margin: 0 0 20px;
+  padding-left: 24px;
+  color: var(--color-blue-46, #646b85);
+}
+
+.apidoc-intro__list li {
+  margin-bottom: 8px;
+  line-height: 1.5;
+  font-size: var(--type-body, 14px);
+}
+
+.apidoc-intro__code-wrap {
+  max-width: 100%;
+  margin: 14px 0 24px;
+  border: 1px solid #1e2235;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0f1117;
+}
+
+.apidoc-intro__code {
+  margin: 0;
+  display: block;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  padding: 18px 20px;
+  color: #e2e4f0;
+  font-family: "Courier New", Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #2a2f45 transparent;
+}
+
+.apidoc-intro__code::-webkit-scrollbar {
+  height: 4px;
+}
+
+.apidoc-intro__code::-webkit-scrollbar-thumb {
+  background: #2a2f45;
+  border-radius: 4px;
+}
+
+.apidoc-intro__code code {
+  display: contents;
+}
+
+/* Метод */
+.apidoc-method {
+  margin-bottom: 56px;
+  scroll-margin-top: calc(var(--header-offset-desktop, 156px) + 20px);
+}
+.apidoc-method__title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-blue-8, #050c26);
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+.apidoc-method__desc {
+  color: var(--color-blue-46, #646b85);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.apidoc-method__desc code,
+.apidoc-section__lead code {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12.5px;
+  background: var(--color-grey-98, #f5f6fe);
+  border: 1px solid var(--color-grey-94, #e4e6fd);
+  border-radius: 4px;
+  padding: 1px 6px;
+  color: var(--color-royal-blue, #454cee);
+}
+.apidoc-method__subtitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-blue-8, #050c26);
+  margin: 20px 0 10px;
+}
+
+/* Авторизация */
+.apidoc-auth {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 0;
+  margin-bottom: 8px;
+  border-top: 1px solid var(--color-border, #dfe2f3);
+  border-bottom: 1px solid var(--color-border, #dfe2f3);
+}
+.apidoc-auth__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-blue-46, #646b85);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.apidoc-auth__label svg {
+  color: var(--color-blue-46, #646b85);
+}
+.apidoc-auth__type {
+  color: var(--color-blue-8, #050c26);
+  font-style: italic;
+  font-size: 14px;
+}
+
+/* Блоки ответов (аккордеон) */
+.apidoc-responses {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--color-border, #dfe2f3);
+}
+
+.apidoc-response {
+  border-bottom: 1px solid var(--color-border, #dfe2f3);
+}
+.apidoc-response:last-child {
+  border-bottom: 0;
+}
+
+.apidoc-response__trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-family, sans-serif);
+  transition: background-color 0.15s ease;
+}
+.apidoc-response__trigger:hover {
+  background: var(--color-grey-98, #f5f6fe);
+}
+.apidoc-response--success .apidoc-response__trigger {
+  background: rgba(34, 197, 94, 0.04);
+}
+.apidoc-response--success .apidoc-response__trigger:hover {
+  background: rgba(34, 197, 94, 0.08);
+}
+
+.apidoc-response__code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.apidoc-response--success .apidoc-response__code {
+  background: rgba(34, 197, 94, 0.15);
+  color: #16a34a;
+}
+.apidoc-response--error .apidoc-response__code {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+}
+
+.apidoc-response__title {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-blue-8, #050c26);
+  line-height: 1.3;
+}
+.apidoc-response__title code {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12px;
+  background: rgba(69, 76, 238, 0.08);
+  border-radius: 3px;
+  padding: 1px 5px;
+  color: var(--color-royal-blue, #454cee);
+}
+
+.apidoc-response__chevron {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.4;
+  transition: transform 0.2s ease;
+  margin-left: auto;
+}
+.apidoc-response[open] .apidoc-response__chevron,
+.apidoc-response.is-open .apidoc-response__chevron {
+  transform: rotate(180deg);
+}
+
+.apidoc-response__body {
+  display: block;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding: 0 16px;
+  transition:
+    max-height 0.3s ease,
+    opacity 0.2s ease,
+    padding 0.2s ease;
+}
+.apidoc-response.is-open .apidoc-response__body {
+  max-height: var(--resp-body-max-height, 0px);
+  opacity: 1;
+  padding: 0 16px 16px;
+}
+
+/* Schema label */
+.apidoc-schema-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-blue-46, #646b85);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border, #dfe2f3);
+}
+
+/* Schema строки */
+.apidoc-schema {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--color-border, #dfe2f3);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.apidoc-schema__row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-border, #dfe2f3);
+  align-items: start;
+}
+.apidoc-schema__row:last-child {
+  border-bottom: 0;
+}
+
+.apidoc-schema__left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.apidoc-schema__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-blue-8, #050c26);
+  line-height: 1.3;
+}
+.apidoc-schema__req {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(239, 68, 68, 0.08);
+  color: #dc2626;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  width: fit-content;
+}
+
+.apidoc-schema__right {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.apidoc-schema__type {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12px;
+  color: #f59e0b;
+  line-height: 1.3;
+}
+.apidoc-schema__desc {
+  font-size: 12.5px;
+  color: var(--color-blue-46, #646b85);
+  line-height: 1.45;
+}
+
+/* ============================================================
+   панели кода встраиваются в каждую секцию метода.
+============================================================ */
+.apidocs-panel {
+  display: none !important;
+}
+
+/* Панель для конкретного метода */
+.apipanel {
+  display: block;
+  margin-bottom: 18px;
+}
+.apipanel:last-child {
+  margin-bottom: 0;
+}
+
+/* Кнопки Авторизация / Выполнить запрос */
+.apipanel__actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.apipanel__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-family: var(--font-family, sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+.apipanel__btn--primary {
+  background: var(--color-royal-blue, #454cee);
+  color: #fff;
+  border: 1px solid transparent;
+}
+.apipanel__btn--primary:hover {
+  background: var(--color-blue, #1d20ee);
+}
+.apipanel__btn--secondary {
+  background: transparent;
+  color: var(--color-blue-8, #050c26);
+  border: 1px solid var(--color-border, #dfe2f3);
+}
+.apipanel__btn--secondary:hover {
+  background: var(--color-grey-98, #f5f6fe);
+}
+
+/* Endpoint строка */
+.apipanel__endpoint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #0f1117;
+  margin-bottom: 16px;
+}
+.apipanel__endpoint-method {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+.apipanel__endpoint-method--get {
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+}
+.apipanel__endpoint-method--post {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+.apipanel__endpoint-method--patch {
+  background: rgba(6, 182, 212, 0.2);
+  color: #22d3ee;
+}
+.apipanel__endpoint-method--delete {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+
+.apipanel__endpoint-path {
+  flex: 1;
+  color: #e2e4f0;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.3;
+  word-break: break-all;
+}
+.apipanel__endpoint-toggle {
+  border: 0;
+  background: transparent;
+  color: #6b7299;
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+}
+
+/* Секции панели */
+.apipanel__section {
+  margin-bottom: 20px;
+}
+.apipanel__section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-blue-8, #050c26);
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+/* Табы языков */
+.apipanel__lang-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.apipanel__lang-tab {
+  padding: 4px 10px;
+  min-height: 28px;
+  border-radius: 20px;
+  border: 1px solid var(--color-border, #dfe2f3);
+  background: var(--color-white, #fff);
+  color: var(--color-blue-46, #646b85);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+  font-family: var(--font-family, sans-serif);
+}
+.apipanel__lang-tab[data-active="true"] {
+  background: var(--color-blue-8, #050c26);
+  color: #fff;
+  border-color: var(--color-blue-8, #050c26);
+}
+.apipanel__lang-tab:hover:not([data-active="true"]) {
+  background: var(--color-grey-98, #f5f6fe);
+  color: var(--color-blue-8, #050c26);
+}
+
+/* Блок кода */
+.apipanel__code-wrap {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0f1117;
+
+  min-width: 0;
+  max-width: 100%;
+}
+.apipanel__copy {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 10px;
+  border: 1px solid #353a52;
+  border-radius: 5px;
+  background: #2a2f45;
+  color: #6b7299;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: var(--font-family, sans-serif);
+  z-index: 1;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+.apipanel__copy:hover {
+  color: #c9cde8;
+}
+.apipanel__copy.is-copied {
+  color: #50bd2f;
+  border-color: rgba(80, 189, 47, 0.4);
+}
+
+.apipanel__code-snippet {
+  display: none;
+}
+.apipanel__code-snippet[data-active="true"] {
+  display: block;
+}
+
+.apipanel__pre {
+  margin: 0;
+  padding: 40px 16px 16px; /* top padding for copy button */
+  max-width: 100%;
+  color: #e2e4f0;
+  font-family: "Cascadia Code", "Courier New", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  display: block;
+  /* Тонкий горизонтальный скролл */
+  scrollbar-width: thin;
+  scrollbar-color: #353a52 transparent;
+}
+.apipanel__pre::-webkit-scrollbar {
+  height: 4px;
+}
+.apipanel__pre::-webkit-scrollbar-thumb {
+  background: #353a52;
+  border-radius: 4px;
+}
+
+/* Табы ответов */
+.apipanel__resp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.apipanel__resp-tab {
+  margin-bottom: 5px;
+  padding: 5px 12px;
+  border: 1px solid var(--color-border, #dfe2f3);
+  border-bottom: 0;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: "Cascadia Code", Consolas, monospace;
+  background: var(--color-grey-98, #f5f6fe);
+  color: var(--color-blue-46, #646b85);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.apipanel__resp-tab--success[data-active="true"] {
+  background: #0f1117;
+  color: #4ade80;
+  border-color: #1e2235;
+}
+.apipanel__resp-tab--error[data-active="true"] {
+  background: #0f1117;
+  color: #f87171;
+  border-color: #1e2235;
+}
+.apipanel__resp-tab:hover:not([data-active="true"]) {
+  background: var(--color-white, #fff);
+}
+
+/* Блок ответа */
+.apipanel__resp-wrap {
+  border-radius: 0 8px 8px 8px;
+  border: 1px solid #1e2235;
+  background: #0f1117;
+  overflow: hidden;
+}
+.apipanel__resp-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px 8px;
+  border-bottom: 1px solid #1e2235;
+}
+.apipanel__resp-content-type {
+  font-size: 10px;
+  color: #4a506e;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.apipanel__resp-mime {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12px;
+  color: #6b7299;
+}
+.apipanel__resp-actions {
+  display: flex;
+  gap: 12px;
+  padding: 6px 14px;
+  border-bottom: 1px solid #1e2235;
+}
+.apipanel__resp-actions button {
+  border: 0;
+  background: transparent;
+  color: #6b7299;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0;
+  font-family: var(--font-family, sans-serif);
+  transition: color 0.15s;
+}
+.apipanel__resp-actions button:hover {
+  color: #c9cde8;
+}
+
+.apipanel__resp-panel {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.3s ease,
+    opacity 0.2s ease;
+}
+.apipanel__resp-panel[data-active="true"],
+.apipanel__resp-wrap[data-expanded-all="true"] .apipanel__resp-panel {
+  max-height: 1800px;
+  opacity: 1;
+}
+.apipanel__resp-wrap[data-expanded-all="true"]
+  .apipanel__resp-panel
+  + .apipanel__resp-panel {
+  border-top: 1px solid #1e2235;
+}
+
+.apipanel__pre--resp {
+  padding: 14px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Цвета токенов (переиспользует переменные из style.css) */
+.apipanel__pre .t-kw,
+.apidocs-content .t-kw {
+  color: #8ea1ff;
+}
+.apipanel__pre .t-str,
+.apidocs-content .t-str {
+  color: #9ad0ff;
+}
+.apipanel__pre .t-num,
+.apidocs-content .t-num {
+  color: #63b4ff;
+}
+.apipanel__pre .t-bool,
+.apidocs-content .t-bool {
+  color: #ff6f7e;
+}
+.apipanel__pre .t-prop,
+.apidocs-content .t-prop {
+  color: #d0dcff;
+}
+.apipanel__pre .t-fn,
+.apidocs-content .t-fn {
+  color: #d0dcff;
+}
+.apipanel__pre .t-op,
+.apidocs-content .t-op {
+  color: #70b7ff;
+}
+.apipanel__pre .t-cmt,
+.apidocs-content .t-cmt {
+  color: #6f7db2;
+  font-style: italic;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+/* Широкий desktop */
+@media (max-width: 1400px) {
+  .apidocs-layout {
+    width: min(calc(100% - 40px), 1920px);
+  }
+}
+
+/* Средний desktop */
+@media (max-width: 1200px) {
+  .apidocs-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+    width: min(calc(100% - 32px), 1920px);
+  }
+  .apidocs-content {
+    padding: 24px 16px 80px 16px;
+  }
+  .apidoc-method-layout {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  }
+  .apipanel__pre {
+    font-size: 11.5px;
+  }
+}
+
+/* Планшет — перестраиваемся в одну колонку, не скрывая блоки */
+@media (max-width: 1024px) {
+  .apidocs-layout {
+    grid-template-columns: 1fr;
+    width: min(calc(100% - 24px), 1920px);
+    row-gap: 16px;
+  }
+  .apidocs-sidebar {
+    position: static;
+    top: auto;
+    height: auto;
+    overflow: visible;
+    border-right: 0;
+    width: 100%;
+    padding: 0;
+  }
+  .apidocs-content {
+    max-width: none;
+    padding: 20px 0;
+  }
+  .apidoc-method-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .apidoc-intro__heading {
+    margin-top: 48px;
+  }
+}
+
+/* Небольшой планшет / широкий телефон */
+@media (max-width: 860px) {
+  .apidocs-layout {
+    grid-template-columns: 1fr;
+    width: min(calc(100% - 20px), 1920px);
+  }
+}
+
+/* Мобильный */
+@media (max-width: 768px) {
+  .apidocs-page {
+    padding-top: calc(var(--header-offset-mobile, 78px) + 10px);
+    padding-bottom: 48px;
+  }
+  /* Переключаемся на 1 колонку */
+  .apidocs-layout {
+    display: block;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  /* Основной контент — полная ширина */
+  .apidocs-content {
+    padding: 16px 16px 48px;
+    border-right: 0;
+  }
+  .apidocs-sidebar {
+    display: block;
+    position: static;
+    top: auto;
+    height: auto;
+    overflow: visible;
+    width: 100%;
+    max-width: none;
+    padding: 0 16px 20px;
+    border-right: 0;
+  }
+  /* pre/code — горизонтальный скролл, не ломаем экран */
+  .apipanel__pre,
+  .apidoc-method__desc pre,
+  .apidoc-section__lead pre {
+    font-size: 11px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* Таблица параметров — упрощаем на мобиле */
+  .apidoc-param {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .apidoc-param__desc {
+    grid-column: 1 / -1;
+  }
+
+  .apidoc-intro__heading {
+    margin: 40px 0 16px;
+    font-size: clamp(24px, 8vw, 28px);
+  }
+
+  .apidoc-intro__text,
+  .apidoc-intro__list li,
+  .apidoc-intro__table th,
+  .apidoc-intro__table td {
+    font-size: 13px;
+  }
+
+  .apidoc-intro__table--2col th:first-child,
+  .apidoc-intro__table--2col td:first-child {
+    width: 30%;
+    min-width: 112px;
+  }
+
+  .apidoc-intro__table--3col th:first-child,
+  .apidoc-intro__table--3col td:first-child {
+    width: 23%;
+    min-width: 96px;
+  }
+
+  .apidoc-intro__table--3col th:nth-child(2),
+  .apidoc-intro__table--3col td:nth-child(2) {
+    width: 22%;
+    min-width: 108px;
+  }
+
+  .apidoc-intro__table-wrap {
+    overflow: visible;
+  }
+
+  .apidoc-intro__code {
+    font-size: 12px;
+    padding: 14px 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .apidoc-intro__table-wrap--3col {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .apidoc-intro__table--3col {
+    min-width: 620px;
+  }
+}
+
+@media (max-width: 430px) {
+  .apidoc-intro__table-wrap--2col {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .apidoc-intro__table--2col {
+    min-width: 520px;
+  }
+}
+
+/* ============================================================
+   ПАРАМЕТРЫ МЕТОДОВ
+============================================================ */
+.apidoc-params {
+  margin: 8px 0 16px;
+  border: 1px solid var(--color-border, #dfe2f3);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.apidoc-param {
+  display: grid;
+  grid-template-columns: 160px 80px 1fr;
+  gap: 8px;
+  align-items: baseline;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-border, #dfe2f3);
+  font-size: 13px;
+}
+
+.apidoc-param:last-child {
+  border-bottom: 0;
+}
+
+.apidoc-param__name {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  color: var(--color-accent, #454cee);
+  font-weight: 600;
+}
+
+.apidoc-param--required .apidoc-param__name::after {
+  content: " *";
+  color: #e53e3e;
+}
+
+.apidoc-param__type {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  color: var(--color-text-secondary, #6b7280);
+  background: var(--color-bg-subtle, #f5f6ff);
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.apidoc-param__desc {
+  color: var(--color-text-secondary, #6b7280);
+  font-size: 12px;
+  line-height: 1.5;
+}
